@@ -1,38 +1,35 @@
 # Releases from the remote default branch
 
-Uses the GitHub API to resolve the latest commit on the repository's default branch, generate release notes, create a draft release, upload the package, and publish the release. An isolated Git fetch supplies that exact commit for `git archive`, preserving the extension folder layout and exclusions. The local checkout is not changed, so nothing needs to be checked out or pushed locally.
-
-Run from the extension repository, or supply `--repo OWNER/REPO`:
+Add `--remote` to any of the three package scripts. Each uses GitHub's configured default branch, pins its commit, and fetches only that snapshot into a temporary Git repository. The caller's branch and working tree stay unchanged.
 
 ```bash
-git-release-api.sh --dry-run --repo phpbbmodders/phpbb-ext-wiki
-git-release-api.sh --release --repo phpbbmodders/phpbb-ext-wiki
+git-extensions.sh --create --remote --repo OWNER/EXTENSION
+git-release-style.sh --create --remote --repo OWNER/STYLE
+git-release-langpack.sh --create --remote --repo OWNER/LANGUAGE --check --version 3.3.17
 ```
 
-`--dry-run` builds the local ZIP and previews GitHub-generated release notes without creating a tag, release, or asset. `--release` publishes it. With no arguments the script prints help. Use `--output DIR` to change the ZIP destination from `../git-exported`. Packaging replaces a same-named local ZIP only after the archive is complete.
+`--create` builds a ZIP without looking for existing releases or generating notes. Package names and layouts follow the package type; metadata and any language validation use the exact same pinned commit. A change to the default branch after resolution does not change that invocation's archive.
 
-## Every option
-
-| Short | Long | Behavior |
-|---|---|---|
-| `-n` | `--dry-run` | Build ZIP and preview generated notes. |
-| `-r` | `--release` | Publish, or update a rolling dev release. |
-| `-R` | `--repo OWNER/REPO` | Select repository; default is current repository. |
-| `-o` | `--output DIR` | ZIP destination; default `../git-exported`. |
-| `-h` | `--help` | Show usage. |
-
-Choose exactly one operation. With explicit `--repo`, run from a working directory where the default relative output destination is suitable, or supply an absolute `--output`.
-
-The script pins the remote commit, reads its committed composer metadata and fetches it into an isolated Git repository for archiving. It does not switch the caller's checkout. A default-branch change after resolution does not silently change the pinned archive. Preview and actual publication are separate invocations, so review the printed commit each time.
+## Preview and publish
 
 ```bash
-git-release-api.sh --dry-run --repo OWNER/REPO --output /path/to/packages
+git-extensions.sh --release --remote --dry-run --repo phpbbmodders/phpbb-ext-wiki
+git-extensions.sh --release --remote --repo phpbbmodders/phpbb-ext-wiki
 ```
 
-To publish that repository's current default branch:
+The first command builds/replaces the local ZIP and previews generated notes without changing a GitHub tag, release, or asset. The second publishes it. Substitute the style or language-pack script as appropriate, retaining language validation options when needed. Preview and publication are separate invocations, so review their printed commits.
 
-```bash
-git-release-api.sh --release --repo OWNER/REPO --output /path/to/packages
-```
+Use `--output DIR` for a custom destination. The default is `../git-exported` from the repository root, or from the invocation directory outside a checkout. Relative custom directories use that same base.
 
-[Shared publication and recovery rules](GitHub-releases-and-recovery) apply. Exit statuses: 0 success, 1 operational failure, 2 invalid arguments.
+Existing non-dev versions require explicit `--force` for replacement; it cannot bypass GitHub protections. See [all shared options](Release-workflows#shared-options) and [publication/recovery](GitHub-releases-and-recovery).
+
+## Migration from git-release-api.sh
+
+The separate API entry point is retired. Its remote functionality is now in `git-extensions.sh` and is also available for styles and language packs.
+
+| Old command | New command |
+|---|---|
+| `git-release-api.sh --dry-run` | `git-extensions.sh --release --remote --dry-run` |
+| `git-release-api.sh --release` | `git-extensions.sh --release --remote` |
+
+Keep any existing `--repo OWNER/REPO` and `--output DIR` arguments. Update aliases, symlinks, and automation that still invoke the retired entry point. Do not copy old standalone script files over the updated checkout.

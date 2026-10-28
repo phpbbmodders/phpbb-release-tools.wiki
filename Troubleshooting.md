@@ -2,14 +2,15 @@
 
 | Symptom | Check and response |
 |---|---|
-| Cannot find `lib/github-release.sh` | Restore the complete tools checkout; symlink scripts rather than copying them. |
-| ZIP lacks recent edits | Local packagers and runtime board tools read committed refs. Commit the intended changes or select the correct existing ref. The remote API packager reads GitHub's default branch. |
+| Cannot find a shared `lib/` helper | Restore the complete tools checkout; symlink scripts rather than copying them. |
+| ZIP lacks recent edits | Local packagers and runtime board tools read committed refs. Commit the intended changes or select the correct existing ref. `--remote` reads GitHub's default branch in all three package scripts. |
 | ZIP includes development files | Review committed `.gitattributes` export-ignore rules and inspect the ZIP; packaging does not infer exclusions from `.gitignore`. |
-| GitHub mode rejects tracked changes | Commit intended changes or resolve them safely; dry-run has the same clean-tree requirement. |
+| GitHub mode rejects tracked changes | For local source, commit intended changes or resolve them safely; its dry run has the same requirement. `--remote` packages the remote snapshot without changing local files. |
 | HEAD is not available remotely | Push the intended commit to the correct repository before local GitHub-release mode. |
-| Existing stable/alpha/beta/RC tag | The immutable-release guard is intentional. Inspect [remote state](GitHub-releases-and-recovery); do not force replacement. |
+| Existing stable/alpha/beta/RC tag | Inspect [remote state](GitHub-releases-and-recovery). Explicit `--force` permits intentional replacement but cannot bypass GitHub-enforced immutability or tag rules. |
 | Upload/publication timeout | Inspect release, tag and assets before retrying; publication may already have succeeded. |
 | Archived repository | Release publication is rejected. Decide intentionally whether the project should remain archived. |
+| Old `git-release-api.sh` command is missing | Use the [replacement commands](Default-branch-releases#migration-from-git-release-apish). |
 | Language feed unavailable | Supply a known existing `--version`; validation still needs its official reference on first use. |
 | Language validation fails | Inspect fatal/error summary and packaged files. Warnings alone do not fail, but deserve review. Only 3.3 validation is supported. |
 | No board found | Run setup for a disposable board, then pass `--board-dir` or set `PHPBB_TEST_BOARD`. |

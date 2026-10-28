@@ -6,7 +6,7 @@ Build phpBB extension, style and language-pack ZIPs, publish GitHub Releases, te
 
 1. [Install and configure the tools](Installation).
 2. Choose a [release workflow](Release-workflows).
-3. Follow the guide for [extensions](Extension-releases), [styles](Style-releases), [language packs](Language-pack-releases), or [the remote default branch](Default-branch-releases).
+3. Follow the guide for [extensions](Extension-releases), [styles](Style-releases), [language packs](Language-pack-releases), with [optional remote sources](Default-branch-releases).
 4. Review [GitHub publication and recovery](GitHub-releases-and-recovery) before publishing.
 
 ## Testing and documentation
@@ -21,6 +21,6 @@ Build phpBB extension, style and language-pack ZIPs, publish GitHub Releases, te
 - [Pull request checks](Waiting-for-PR-checks): every option and exit status.
 - [Troubleshooting](Troubleshooting) and [maintainer checks](Maintainer-checks).
 
-These instructions describe the repository at [d1fba93](https://github.com/phpbbmodders/phpbb-release-tools/commit/d1fba9360e0dfefa57de28684a1a82bf78509ed0), reviewed on 10/28/2026. Consult each command's `--help` after updating the tools. Examples use placeholder project paths; replace them with your own checkouts. Commands that publish are identified explicitly.
+Release guides use the shared three-script interface, with local HEAD by default and optional remote sources and forced replacement. They describe [779c648](https://github.com/phpbbmodders/phpbb-release-tools/commit/779c648027a2f3e904ca9c29d3f3ae07e725b82d), merged on 10/28/2026. Other tool guides retain their existing scope. Consult each command's `--help` after updating the tools. Examples use placeholder project paths; replace them with your own checkouts. Commands that publish are identified explicitly.
 
 [Source repository](https://github.com/phpbbmodders/phpbb-release-tools) · [Report a bug](https://github.com/phpbbmodders/phpbb-release-tools/issues) · [Questions and ideas](https://github.com/phpbbmodders/phpbb-release-tools/discussions)

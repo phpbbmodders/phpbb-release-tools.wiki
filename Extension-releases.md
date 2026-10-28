@@ -1,37 +1,28 @@
 # Extension releases
 
-Run `git-extensions.sh` inside the extension's Git checkout. The committed root `composer.json` must contain a safe `vendor/name` package name and a version.
-
-For `name: phpbbmodders/example` and `version: 1.0.0-dev`, the output is `phpbbmodders-example-1.0.0-dev.zip`, containing `phpbbmodders/example/`. Metadata and content both come from HEAD.
+Use `git-extensions.sh` for a phpBB extension. Committed root `composer.json` must contain a safe `vendor/name` and a version. The sample archive `phpbbmodders-example-1.0.0-dev.zip` contains the top folder `phpbbmodders/example/`. Metadata and files come from local HEAD by default, or the pinned GitHub default-branch commit with `--remote`.
 
 ```bash
-cd /path/to/example
-git status --short
+cd /path/to/extension
 git-extensions.sh --create
 unzip -l ../git-exported/phpbbmodders-example-1.0.0-dev.zip
+git-extensions.sh --create --remote --output /path/to/packages
+git-extensions.sh --release --remote --dry-run
 ```
 
-After testing and pushing the intended commit:
+After testing the package and reviewing the preview, publish explicitly:
 
 ```bash
-git-extensions.sh --gh-release --dry-run
+git-extensions.sh --release --remote
 ```
 
-The following command publishes or refreshes the rolling release:
+For an intentional replacement of an existing version:
 
 ```bash
-git-extensions.sh --gh-release
+git-extensions.sh --release --remote --force --dry-run
+git-extensions.sh --release --remote --force
 ```
 
-## Every option
+Omit `--remote` to publish local HEAD; tracked files must be clean and HEAD already pushed. Use `--remote --repo OWNER/REPO` to select another repository without checking it out. Relative custom output directories are resolved from the current repository root, or the invocation directory outside a checkout.
 
-| Short | Long | Behavior |
-|---|---|---|
-| `-C` | `--create` | Build the ZIP locally. |
-| `-g` | `--gh-release` | Build and publish a GitHub Release from HEAD. |
-| `-n` | `--dry-run` | Preview with `--gh-release`; still builds a local ZIP. |
-| `-h` | `--help` | Show usage. |
-
-Choose exactly one of `--create` and `--gh-release`. `--dry-run` requires `--gh-release`. There is no output-directory option for this script. The default destination is `../git-exported` relative to the repository root. The finished archive replaces a same-named local archive; incomplete packaging uses a partial file.
-
-[Publication rules and recovery](GitHub-releases-and-recovery) apply to GitHub mode. Packaging does not run the project's tests.
+See [all shared options and aliases](Release-workflows#shared-options), [remote source selection](Default-branch-releases), and [publication rules/recovery](GitHub-releases-and-recovery). `--gh-release` remains a publishing alias. Archive layout and export-ignore behavior are unchanged; packaging does not run the project's tests.

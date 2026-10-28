@@ -1,29 +1,28 @@
 # Style releases
 
-Run `git-release-style.sh` inside the style's Git repository. Committed root `style.cfg` must contain `name` and `style_version`. For `name = ExampleStyle` and `style_version = 1.0.0`, the archive is `ExampleStyle_1.0.0.zip` with an `ExampleStyle/` top folder.
+Use `git-release-style.sh` for a phpBB style. Committed root `style.cfg` must contain `name` and `style_version`. The sample archive `ExampleStyle_1.0.0.zip` contains the top folder `ExampleStyle/`. Metadata and files come from local HEAD by default, or the pinned GitHub default-branch commit with `--remote`.
 
 ```bash
 cd /path/to/style
 git-release-style.sh --create
 unzip -l ../git-exported/ExampleStyle_1.0.0.zip
-git-release-style.sh --gh-release --dry-run
+git-release-style.sh --create --remote --output /path/to/packages
+git-release-style.sh --release --remote --dry-run
 ```
 
-After checking the package and preview, publish explicitly:
+After testing the package and reviewing the preview, publish explicitly:
 
 ```bash
-git-release-style.sh --gh-release
+git-release-style.sh --release --remote
 ```
 
-## Every option
+For an intentional replacement of an existing version:
 
-| Short | Long | Behavior |
-|---|---|---|
-| `-C` | `--create` | Build the ZIP locally. |
-| `-g` | `--gh-release` | Build and publish a GitHub Release from HEAD. |
-| `-n` | `--dry-run` | Preview with `--gh-release`; still builds a local ZIP. |
-| `-h` | `--help` | Show usage. |
+```bash
+git-release-style.sh --release --remote --force --dry-run
+git-release-style.sh --release --remote --force
+```
 
-Choose exactly one of `--create` and `--gh-release`. `--dry-run` requires `--gh-release`. There is no output-directory option for this script. The default destination is `../git-exported` relative to the repository root. The finished archive replaces a same-named local archive; incomplete packaging uses a partial file.
+Omit `--remote` to publish local HEAD; tracked files must be clean and HEAD already pushed. Use `--remote --repo OWNER/REPO` to select another repository without checking it out. Relative custom output directories are resolved from the current repository root, or the invocation directory outside a checkout.
 
-[Publication rules and recovery](GitHub-releases-and-recovery) apply to GitHub mode. Packaging does not run the project's tests.
+See [all shared options and aliases](Release-workflows#shared-options), [remote source selection](Default-branch-releases), and [publication rules/recovery](GitHub-releases-and-recovery). `--gh-release` remains a publishing alias. Archive layout and export-ignore behavior are unchanged; packaging does not run the project's tests.
