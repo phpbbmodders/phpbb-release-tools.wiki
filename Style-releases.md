@@ -1,5 +1,7 @@
 # Style releases
 
+Publishing a reviewed phpbbmodders style? Follow the [step-by-step guide](Style-release-steps), which also covers the Customisation Database.
+
 Use `git-release-style.sh` for a phpBB style. Committed root `style.cfg` must contain `name` and `style_version`. The sample archive `ExampleStyle_1.0.0.zip` contains the top folder `ExampleStyle/`. Metadata and files come from local HEAD by default, or the pinned GitHub default-branch commit with `--remote`.
 
 ```bash

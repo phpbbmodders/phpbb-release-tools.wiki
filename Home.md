@@ -6,7 +6,7 @@ Build phpBB extension, style and language-pack ZIPs, publish GitHub Releases, te
 
 1. [Install and configure the tools](Installation).
 2. Choose a [release workflow](Release-workflows).
-3. Follow the guide for [extensions](Extension-releases) ([step by step](Extension-release-steps)), [styles](Style-releases), [language packs](Language-pack-releases), with [optional remote sources](Default-branch-releases).
+3. Follow the guide for [extensions](Extension-releases) ([step by step](Extension-release-steps)), [styles](Style-releases) ([step by step](Style-release-steps)), [language packs](Language-pack-releases) ([step by step](Language-pack-release-steps)), with [optional remote sources](Default-branch-releases).
 4. Review [GitHub publication and recovery](GitHub-releases-and-recovery) before publishing.
 
 ## Testing and documentation

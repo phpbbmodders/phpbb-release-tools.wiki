@@ -1,5 +1,7 @@
 # Language-pack releases
 
+Publishing a reviewed language pack? Follow the [step-by-step guide](Language-pack-release-steps), which also covers the Customisation Database.
+
 Run inside the language-pack Git repository. Exactly one committed `language/<iso>/iso.txt` is required. Its first line supplies the English language name: the script lowercases it, changes spaces and hyphens to underscores, and removes characters outside `a-z`, digits and underscores.
 
 The ZIP and its top folder are both `<languagename>_<version>`. Only committed `ext/`, `language/` and `styles/` are eligible for inclusion, with export-ignore rules applied. Missing eligible folders produce warnings; no eligible folders is an error.
