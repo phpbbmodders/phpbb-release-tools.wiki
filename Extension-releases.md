@@ -1,5 +1,7 @@
 # Extension releases
 
+Publishing a reviewed phpbbmodders extension? Follow the [step-by-step guide](Extension-release-steps), which also covers the Customisation Database.
+
 Use `git-extensions.sh` for a phpBB extension. Committed root `composer.json` must contain a safe `vendor/name` and a version. The sample archive `phpbbmodders-example-1.0.0-dev.zip` contains the top folder `phpbbmodders/example/`. Metadata and files come from local HEAD by default, or the pinned GitHub default-branch commit with `--remote`.
 
 ```bash

@@ -2,6 +2,7 @@
 - [Installation](Installation)
 - [Release workflows](Release-workflows)
 - [Extension releases](Extension-releases)
+- [Extension release steps](Extension-release-steps)
 - [Style releases](Style-releases)
 - [Language pack releases](Language-pack-releases)
 - [Default branch releases](Default-branch-releases)

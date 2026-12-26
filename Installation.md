@@ -29,12 +29,16 @@ Check whether that destination already exists before running this command. Repea
 
 The Bash scripts also use ordinary Linux utilities. No package installation is performed by the instructions above. Install missing prerequisites using your distribution's supported packages; PHP module package names depend on its PHP version.
 
+## Sign in to GitHub
+
 For publication and PR monitoring, authenticate the GitHub CLI and check the active account:
 
 ```bash
 gh auth login
 gh auth status
 ```
+
+`gh auth login` can sign you in through the browser or with a personal access token (PAT). To create or manage tokens, open **Settings → Developer settings → Personal access tokens** on GitHub, or go to https://github.com/settings/tokens. When you choose to paste a token, `gh auth login` shows that address and the scopes the token needs.
 
 The account must be able to read the target repository and, for publication, create releases, tags and assets. Do not put tokens in scripts or examples. Local extension/style packaging does not need GitHub authentication.
 
